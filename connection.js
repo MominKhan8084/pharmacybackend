@@ -1,11 +1,9 @@
-const mongoose = require('mongoose');
-
+const mongoose = require ('mongoose')
 const conn = mongoose.connect("mongodb://localhost:27017/pharmacy")
 
 if(conn){
-    console.log("Database Connected")
+    console.log("Database connected")
 }
-
 else{
-    console.log("Database Not Connected")
+    console.log("Database not connected")
 }

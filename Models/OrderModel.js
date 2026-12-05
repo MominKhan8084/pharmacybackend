@@ -1,15 +1,6 @@
 const mongoose = require("mongoose");
-
 const OrderSchema = new mongoose.Schema({
-    order_group_id: {
-        type: String,
-        required: true
-    },
     customer_id: {
-        type: String,
-        required: true
-    },
-    customer_name: {
         type: String,
         required: true
     },
@@ -17,17 +8,9 @@ const OrderSchema = new mongoose.Schema({
         type: String,
         required: true
     },
-    seller_id: {
-        type: String,
-        required: true
-    },
     medicine_name: {
         type: String,
         required: true
-    },
-    medicine_image: {
-        type: String,
-        default: ""
     },
     quantity: {
         type: Number,
@@ -41,13 +24,6 @@ const OrderSchema = new mongoose.Schema({
         type: Number,
         required: true
     },
-    delivery: {
-        firstName: { type: String, required: true },
-        lastName: { type: String, required: true },
-        email: { type: String, required: true },
-        contactNumber: { type: String, required: true },
-        address: { type: String, required: true }
-    },
     order_status: {
         type: String,
         default: "Pending"
@@ -57,7 +33,5 @@ const OrderSchema = new mongoose.Schema({
         default: Date.now
     }
 });
-
 const OrderModel = mongoose.model("Order", OrderSchema);
-
 module.exports = OrderModel;
