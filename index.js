@@ -1,6 +1,8 @@
 const express = require('express')
 const db = require('./connection')
 const bodyparser = require('body-parser')
+const path = require('path')
+const multer = require('multer')
 const bcrypt = require('bcrypt')
 const jwt = require('jsonwebtoken')
 const cors = require('cors')
@@ -13,6 +15,14 @@ db
 const app = express()
 app.use(bodyparser.json())
 app.use(cors())
+
+const upload = multer({
+    storage: multer.diskStorage({
+        destination: 'uploads/',
+        filename: (req, file, callback) => callback(null, `${Date.now()}${path.extname(file.originalname)}`)
+    })
+})
+app.use('/uploads', express.static('uploads'))
 
 app.get("/", (req, res) => {
     res.send("its dummy api")
@@ -68,9 +78,12 @@ app.post('/login', async (req, res) => {
     }
 });
 
-app.post("/add_medicine", async (req, res) => {
+app.post("/add_medicine", upload.single('image'), async (req, res) => {
     try {
-        const data = new MedicineModel(req.body);
+        const data = new MedicineModel({
+            ...req.body,
+            image: req.file ? `/uploads/${req.file.filename}` : null
+        });
         await data.save();
         res.send("Medicine Added")
     }
@@ -115,7 +128,8 @@ app.post("/place_order", async (req, res) => {
     const {
         customer_id,
         medicine_id,
-        medicine_name,
+        customer_name,
+        address,
         quantity,
         price
     } = req.body;
@@ -124,7 +138,8 @@ app.post("/place_order", async (req, res) => {
         const data = new OrderModel({
             customer_id,
             medicine_id,
-            medicine_name,
+            customer_name,
+            address,
             quantity,
             price,
             total_price
@@ -132,10 +147,13 @@ app.post("/place_order", async (req, res) => {
         await data.save();
         res.send({
             message: "Order Placed Successfully",
-            medicine_name: data.medicine_name,
+            customer_id: data.customer_id,
+            medicine_id: data.medicine_id,
+            customer_name: data.customer_name,
+            address: data.address,
             quantity: data.quantity,
+            price: data.price,
             total_price: data.total_price,
-            order_status: data.order_status,
             order_date: data.order_date
         });
     }

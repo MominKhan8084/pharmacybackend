@@ -1,14 +1,18 @@
 const mongoose = require("mongoose");
 const ComplainSchema = new mongoose.Schema({
-    name: {
+    customer_name: {
         type: String,
         required: true
-
+    },
+    medicine_name: {
+        type: String,
+        required: true
     },
     description: {
         type: String,
         required: true
     },
+    
     reply: {
         type: String,
         default: null

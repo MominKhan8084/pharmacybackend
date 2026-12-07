@@ -12,6 +12,10 @@ const MedicineSchema = mongoose.Schema({
         type: String,
         required: true
     },
+    image: {
+        type: String,
+        required: true
+    },
     enroll_user_id: [{
         type: mongoose.Schema.Types.ObjectId,
         ref: 'users',

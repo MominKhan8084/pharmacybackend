@@ -8,7 +8,11 @@ const OrderSchema = new mongoose.Schema({
         type: String,
         required: true
     },
-    medicine_name: {
+    customer_name: {
+        type: String,
+        required: true
+    },
+    address: {
         type: String,
         required: true
     },
@@ -23,10 +27,6 @@ const OrderSchema = new mongoose.Schema({
     total_price: {
         type: Number,
         required: true
-    },
-    order_status: {
-        type: String,
-        default: "Pending"
     },
     order_date: {
         type: Date,
